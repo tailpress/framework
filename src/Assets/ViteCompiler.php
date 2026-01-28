@@ -179,7 +179,7 @@ class ViteCompiler extends Compiler
             $uri = get_theme_file_uri('dist/'.$file);
 
             if (str_ends_with($file, '.js')) {
-                wp_enqueue_script("{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion, true);
+                wp_enqueue_script( "{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion, $asset->args() );
             } elseif (str_ends_with($file, '.css')) {
                 wp_enqueue_style("{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion);
             }

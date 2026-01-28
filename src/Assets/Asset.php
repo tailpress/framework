@@ -4,7 +4,7 @@ namespace TailPress\Framework\Assets;
 
 class Asset
 {
-    public function __construct(public string $path, public array $dependencies = [])
+    public function __construct(public string $path, public array $dependencies = [], public array|bool $args = true )
     {
         //
     }
@@ -18,4 +18,9 @@ class Asset
     {
         return $this->dependencies;
     }
+
+    public function args() 
+    {
+		return $this->args;
+	}
 }

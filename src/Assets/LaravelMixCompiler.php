@@ -29,7 +29,7 @@ class LaravelMixCompiler extends Compiler
             $uri = get_theme_file_uri($manifest[$assetInDist]);
 
             if (str_ends_with($asset->path(), '.js')) {
-                wp_enqueue_script("{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion, false);
+                wp_enqueue_script( "{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion, $asset->args() );
             } elseif (str_ends_with($asset->path(), '.css')) {
                 wp_enqueue_style("{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion);
             }
