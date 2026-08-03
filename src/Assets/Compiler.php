@@ -33,9 +33,9 @@ abstract class Compiler
         return $this->editorStyleFile;
     }
 
-    public function registerAsset($asset, $dependencies = []): self
+    public function registerAsset($asset, $dependencies = [], array|bool|null $args = null): self
     {
-        $this->assets[$asset] = new Asset(path: $asset, dependencies: $dependencies);
+        $this->assets[$asset] = new Asset(path: $asset, dependencies: $dependencies, args: $args);
 
         return $this;
     }
