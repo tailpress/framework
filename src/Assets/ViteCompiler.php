@@ -151,7 +151,12 @@ class ViteCompiler extends Compiler
             }
 
             add_filter('script_loader_tag', function ($tag, $handle) {
-                if (in_array($handle, ['vite-client', $this->handle], true)) {
+                $jsHandles = array_map(
+                    fn ($asset) => "{$this->handle}-".pathinfo($asset->path(), PATHINFO_FILENAME),
+                    array_filter($this->assets, fn ($asset) => str_ends_with($asset->path(), '.js'))
+                );
+
+                if (in_array($handle, array_merge(['vite-client'], $jsHandles), true)) {
                     $tag = str_replace('<script ', '<script type="module" ', $tag);
                 }
 
