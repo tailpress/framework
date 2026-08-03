@@ -28,13 +28,13 @@ class ViteCompiler extends Compiler
 
     public function isDevServerRunning(): bool
     {
-        if(! in_array(wp_get_environment_type(), ['local', 'development'])) {
+        if (! in_array(wp_get_environment_type(), ['local', 'development'])) {
             return false;
         }
 
         $args = [];
 
-        if($this->ssl) {
+        if ($this->ssl) {
             $args['sslverify'] = $this->sslVerify;
         }
 
@@ -144,7 +144,7 @@ class ViteCompiler extends Compiler
                 $url = $this->serverUrl.'/'.ltrim($asset->path(), '/');
 
                 if (str_ends_with($asset->path(), '.js')) {
-                    wp_enqueue_script("{$this->handle}-$filename", $url, array_merge($asset->dependencies(), ['vite-client']), null, false);
+                    wp_enqueue_script("{$this->handle}-$filename", $url, array_merge($asset->dependencies(), ['vite-client']), null, $asset->args() ?? false);
                 } elseif (str_ends_with($asset->path(), '.css')) {
                     wp_enqueue_style("{$this->handle}-$filename", $url, $asset->dependencies(), null);
                 }
@@ -179,7 +179,7 @@ class ViteCompiler extends Compiler
             $uri = get_theme_file_uri('dist/'.$file);
 
             if (str_ends_with($file, '.js')) {
-                wp_enqueue_script( "{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion, $asset->args() );
+                wp_enqueue_script("{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion, $asset->args() ?? true);
             } elseif (str_ends_with($file, '.css')) {
                 wp_enqueue_style("{$this->handle}-$filename", $uri, $asset->dependencies(), $themeVersion);
             }
